@@ -1,6 +1,8 @@
-# Compiler process
+# Compiler
 
-# Pipeline
+## Process
+
+## Pipeline
 1. ViewSplitter
 2. PropertyBindingParser
 3. DirectiveParser
