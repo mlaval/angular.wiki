@@ -14,7 +14,7 @@ The benchmarks code is located im `modules/benchmarks` (ng2) and `modules/benchm
 Benchpress is the tool which runs and measures a single benchmark. It is available in `tools/benchpress`.
 
 ### Change detection ###
-- baseline: creates a chain of 50k objects. Then it iterates over them.
+- baseline: creates a chain of 50k objects. Then it iterates over them with a while loop.
 - ng2: creates a ChangeDetector from a RecordRange with 50k child RecordRange. Then it triggers a change detection on it.
 
 ### Questions ###
