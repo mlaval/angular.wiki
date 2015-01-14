@@ -14,8 +14,14 @@ The benchmarks code is located im `modules/benchmarks` (ng2) and `modules/benchm
 Benchpress is the tool which runs and measures a single benchmark. It is available in `tools/benchpress`.
 
 ### Change detection ###
-- baseline: creates a chain of 50k objects. Then it iterates over them with a while loop.
-- ng2: creates a ChangeDetector from a RecordRange with 50k child RecordRange. Then it triggers a change detection on it.
+- baseline.changeDetection: creates a chain of 50k objects. Then it iterates over them with a while loop.
+- ng2.changeDetection: creates a ChangeDetector from a RecordRange with 50k child RecordRange. Then it triggers a change detection on it.
+
+### Compiler ###
+
+**Bindings**: [templates for the benchmarks](https://github.com/angular/angular/blob/master/modules/benchmarks/src/compiler/compiler_benchmark.html) which are concatanated 30 times in the test setup.
+- ng2.compile.withBindings: compiles the template with binding
+- ng2.compile.noBindings: compiles the template without bindings
 
 ### Questions ###
 - [benchmarks.es6] Is there documentation about the record object retrieved from webdriver performance logs (type, data.usedHeapSizeDelta) ?
