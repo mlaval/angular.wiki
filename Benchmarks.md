@@ -26,7 +26,10 @@ Benchpress is the tool which runs and measures a single benchmark. It is availab
 - ng1.compile.noBindings: same in Angular 1.3
 
 **Selector**
-//TODO
+- ng2.selector.parse: parses 10000 random selectors (CssSelector.parse)
+- ng2.selector.match: performs 10000 selector matches(SelectorMatcher.match)
+- ng2.selector.addSelectable: adds 10000 selectables to a matcher (SelectorMatcher.add)
+
 ### DI ###
 An `Injector` is created with some children. Then the objects are retrieved 20000 times in various way. 
 - ng2.di.getByToken: `injector.get(D)`
