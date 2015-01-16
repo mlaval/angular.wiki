@@ -19,9 +19,28 @@ Benchpress is the tool which runs and measures a single benchmark. It is availab
 
 ### Compiler ###
 
-**Bindings**: [templates for the benchmarks](https://github.com/angular/angular/blob/master/modules/benchmarks/src/compiler/compiler_benchmark.html) which are concatanated 30 times in the test setup.
+**Bindings**: [templates for the benchmarks](https://github.com/angular/angular/blob/master/modules/benchmarks/src/compiler/compiler_benchmark.html) which are concatanated 150 times in the test setup.
 - ng2.compile.withBindings: compiles the template with binding
 - ng2.compile.noBindings: compiles the template without bindings
+- ng1.compile.withBindings: same in Angular 1.3
+- ng1.compile.noBindings: same in Angular 1.3
+
+**Selector**
+
+### DI ###
+An `Injector` is created with some children. Then the objects are retrieved 20000 times in various way. 
+- ng2.di.getByToken: `injector.get(D)`
+- ng2.di.getByKey: `injector.get(D_KEY)`
+- ng2.di.getChild: `childInjector.get(D)`
+- ng2.di.instantiate: instantiates a child injector and get an object `child.get(E)`
+
+### Element Injector ###
+- ng2.elementInjector.instantiate: instantiates an Element Injector, and then instantiates the directives 20000 times
+- ng2.elementInjector.instantiateDirectives: same, but clear directives between each instantiation
+
+### Tree ###
+- baseline.tree: 
+- ng2.tree: 
 
 ### Questions ###
 - [benchmarks.es6] Is there documentation about the record object retrieved from webdriver performance logs (type, data.usedHeapSizeDelta) ?
