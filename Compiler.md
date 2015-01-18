@@ -39,7 +39,7 @@ Reads: isViewRoot, inheritedProtoView (parent), variableBindings (parent)
 
 7. ProtoElementInjectorBuilder  
 Desc  
-Writes: inheriteProtoElementInjector  
-Reads: isViewRoot, inheritedProtoView (parent)
+Writes: inheritedProtoElementInjector  
+Reads: isViewRoot, inheritedProtoView, decoratorDirectives, componentDirective, templateDirective, inheritedProtoElementInjector (parent)
 
 8. ElementBinderBuilder
