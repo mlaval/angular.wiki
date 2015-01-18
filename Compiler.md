@@ -25,7 +25,11 @@ Reads: propertyBindings, variableBindings
 Parses text nodes to find interpolated expressions.  
 Fills: textNodeBindings
 
-5. ElementBindingMarker
+5. ElementBindingMarker  
+Flags the CompileElement if at least one binding exist, and adds a class to the DOM element: `ng-binding`  
+Fills: hasBindings  
+Reads: textNodeBindings, propertyBindings, variableBindings, eventBindings, decoratorDirectives, componentDirective, templateDirective
+
 6. ProtoViewBuilder
 7. ProtoElementInjectorBuilder
 8. ElementBinderBuilder
