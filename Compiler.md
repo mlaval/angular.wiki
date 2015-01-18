@@ -44,4 +44,9 @@ Otherwise, only a reference to the parent's one is added.
 Writes: inheritedProtoElementInjector, distanceToParentInjector  
 Reads: isViewRoot, inheritedProtoView, decoratorDirectives, componentDirective, templateDirective, inheritedProtoElementInjector (parent)
 
-8. ElementBinderBuilder
+8. ElementBinderBuilder  
+If the element has any binding (step 5), it creates a new `ElementBinder` and adds it to the ProtoView.  
+Then it binds text nodes, element properties, events and directives. These bindings are done by the ProtoView, it adds references in the ElementBinder just created, and also adds`Memento` objects in the PV's ProtoRecordRange.    
+Otherwise, only a reference to the parent's one is added.  
+Writes: inheritedElementBinder  
+Reads: hasBindings, inheritedProtoView, inheritedProtoElementInjector, textNodeBindings, propertyBindings, eventBindings, decoratorDirectives, componentDirective, templateDirective, inheritedElementBinder (parent)
