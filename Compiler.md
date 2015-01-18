@@ -8,8 +8,12 @@ When processing a node, some steps can create additional `CompileElement` object
 All the code is available in `core/src/compiler/pipeline` folder.
 
 ## Pipeline
-1. ViewSplitter
-2. PropertyBindingParser
+1. ViewSplitter  
+See [inline documentation](https://github.com/angular/angular/blob/master/modules/core/src/compiler/pipeline/view_splitter.js).  
+Fills: isViewRoot, variableBindings, propertyBindings
+2. PropertyBindingParser  
+Parses the attributes of the element: bind-foo, let-foo, on-foo, [foo], (foo) and interpolation (foo="{{bar}}").  
+Fills: propertyBindings, eventBindings, variableBindings.
 3. DirectiveParser
 4. TextInterpolationParser
 5. ElementBindingMarker
