@@ -33,13 +33,15 @@ Writes: hasBindings
 Reads: textNodeBindings, propertyBindings, variableBindings, eventBindings, decoratorDirectives, componentDirective, templateDirective
 
 6. ProtoViewBuilder  
-Creates a new `ProtoView` if the element is a root view (with the current element and a new `ProtoRecordRange`), or stores a reference to the parent's one. If created, adds a reference in the parent as a nested PV, and copy variableBindings from parent to current CE.  
+Creates a new `ProtoView` if the element is a root view (with the current element and a new `ProtoRecordRange`), it references the parent's PV. If created, it also adds a reference in the parent as a nested PV, and copy variableBindings from parent to current CE.  
+Otherwise, only a reference to the parent's one is added.  
 Writes: inheritedProtoView, inheritedElementBinder.nestedProtoView (parent)  
 Reads: isViewRoot, inheritedProtoView (parent), variableBindings (parent)
 
 7. ProtoElementInjectorBuilder  
-Desc  
-Writes: inheritedProtoElementInjector  
+Creates a new `ProtoElementInjector` if there are directives on the element (step 3), it references the parent's PEI. A `DirectiveBinding` object is created for each directive, starting with the component directive.  
+Otherwise, only a reference to the parent's one is added.  
+Writes: inheritedProtoElementInjector, distanceToParentInjector  
 Reads: isViewRoot, inheritedProtoView, decoratorDirectives, componentDirective, templateDirective, inheritedProtoElementInjector (parent)
 
 8. ElementBinderBuilder
