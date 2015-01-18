@@ -7,29 +7,35 @@ During the process, a temporary tree of `CompileElement` is built, matching the 
 When processing a node, some steps can create additional `CompileElement` objects. They are processed once all children have been processed (see ViewSplitter).  
 All the code is available in `core/src/compiler/pipeline` folder.
 
-## Pipeline
+## Pipeline ##
+Each step writes and reads in the `CompileElement` object.
+
 1. ViewSplitter  
 See [inline documentation](https://github.com/angular/angular/blob/master/modules/core/src/compiler/pipeline/view_splitter.js).  
-Fills: isViewRoot, variableBindings, propertyBindings
+Writes: isViewRoot, variableBindings, propertyBindings
 
 2. PropertyBindingParser  
 Parses the attributes of the element: bind-foo, let-foo, on-foo, [foo], (foo) and interpolation (foo="{{bar}}").  
-Fills: propertyBindings, eventBindings, variableBindings.
+Writes: propertyBindings, eventBindings, variableBindings.
 
 3. DirectiveParser  
 Parses directives using the `SelectorMatcher` and the `CssSelector` classes. It matches the directives' selectors with the element: class names, attributes, already found property and variable bindings.  
-Fills: decoratorDirectives, templateDirective, componentDirective  
+Writes: decoratorDirectives, templateDirective, componentDirective  
 Reads: propertyBindings, variableBindings
 
 4. TextInterpolationParser  
 Parses text nodes to find interpolated expressions.  
-Fills: textNodeBindings
+Writes: textNodeBindings
 
 5. ElementBindingMarker  
 Flags the CompileElement if at least one binding exist, and adds a class to the DOM element: `ng-binding`  
-Fills: hasBindings  
+Writes: hasBindings  
 Reads: textNodeBindings, propertyBindings, variableBindings, eventBindings, decoratorDirectives, componentDirective, templateDirective
 
-6. ProtoViewBuilder
+6. ProtoViewBuilder  
+Creates a new `ProtoView` if the element is a root view, or stores a reference to the parent's one. If created, adds a reference in the parent as a nested PV.
+Writes: inheritedViewRoot, inheritedElementBinder.nestedProtoView (parent)  
+Reads: isViewRoot, inheritedViewRoot (parent)
+
 7. ProtoElementInjectorBuilder
 8. ElementBinderBuilder
