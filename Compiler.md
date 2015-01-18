@@ -37,7 +37,7 @@ Creates a new `ProtoView` if the element is a root view (with the current elemen
 Writes: inheritedProtoView, inheritedElementBinder.nestedProtoView (parent)  
 Reads: isViewRoot, inheritedProtoView (parent), variableBindings (parent)
 
-7. ProtoElementInjectorBuilder
+7. ProtoElementInjectorBuilder  
 Desc  
 Writes: inheriteProtoElementInjector  
 Reads: isViewRoot, inheritedProtoView (parent)
