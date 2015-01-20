@@ -26,3 +26,5 @@ The steps:
 3. For each `ElementBinder` in the `ProtoView`:
   - Sets a shadowDomAppInjector which is a child of the app injector if there is a component directive and some services defined for this component, the app injector if there is a componenet directive but no service, null otherwise.
   - Instantiates the directives of each `ElementInjector`. It is done passing the app injector, the shadowDomAppInjector  and a `PreBuiltObjects` object.
+  - Hydrates the component child view, if any. The component itself is used as the context here.
+4. For each `ElementBinder` in the `ProtoView`, if the view is linked to a `LightDom` through a `PreBuiltObjects`, launch the lightDom.redistribute() process (?).
