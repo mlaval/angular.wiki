@@ -18,7 +18,11 @@ Definition from the source code:
 ```
 
 ## Hydration process ##
-A `View` is hydrated with an `Injector` from DI, and a context, which is a JS object.  
+A `View` is hydrated with an app `Injector` from DI, a host `ElementInjector`, and a context, which is a JS object.  
 The steps:  
 
-1. The context of the `View` is created. If there are local variables, then the JS object is added as the parent of the `ContextWithVariableBindings`, otherwise the context is simply the JS object. This context is set in the `RecordRange`, which updates the context of each `Record` if it is an implicit receiver.
+1. The context of the `View` is created. If there are local variables, then the JS object is added as the parent of the `ContextWithVariableBindings`, otherwise the context is simply the JS object. This context is set in the `RecordRange`, which updates the context of each `Record` if it is an implicit receiver, setting it as enabled.
+2. Hydrates all `ViewPorts` with the `Injector` and the host `ElementInjector`. They are just kept internally in order to be available to hydrate nested views.
+3. For each `ElementBinder` in the `ProtoView`:
+  - Sets a shadowDomAppInjector which is a child of the app injector if there is a component directive and some services defined for this component, the app injector if there is a componenet directive but no service, null otherwise.
+  - Instantiates the directives of each `ElementInjector`. It is done passing the app injector, the shadowDomAppInjector  and a `PreBuiltObjects` object.
