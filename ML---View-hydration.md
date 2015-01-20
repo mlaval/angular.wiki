@@ -19,5 +19,6 @@ Definition from the source code:
 
 ## Hydration process ##
 A `View` is hydrated with an `Injector` from DI, and a context, which is a JS object.  
-The steps:
+The steps:  
+
 1. The context of the `View` is created. If there are local variables, then the JS object is added as the parent of the `ContextWithVariableBindings`, otherwise the context is simply the JS object. This context is set in the `RecordRange`, which updates the context of each `Record` if it is an implicit receiver.
