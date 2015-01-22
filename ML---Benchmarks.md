@@ -55,8 +55,8 @@ Angular 1.3 only for now.
 
 ## Results ##
 Coming from a run a a local machine, format: script |       render |     gcAmount | gcAmountInScript
-- baseline.changeDetection: 47.51±26% |     1.25±20% | 257359.60±436% |    0.00±NaN%
-- ng2.changeDetection: 6.48±33% |     1.31±28% | 163408.60±436% |    0.00±NaN%
+- ng2.changeDetection: 47.51±26% |     1.25±20% | 257359.60±436% |    0.00±NaN%
+- baseline.changeDetection: 6.48±33% |     1.31±28% | 163408.60±436% |    0.00±NaN%
 - ng2.compile.withBindings: 134.24±10% |    5.60±131% | 13072560.60±21% | 10968023.40±34%
 - ng2.compile.noBindings: 43.64±23% |     1.58±22% | 2459267.40±139% | 1648670.0±175%
 - ng1.compile.withBindings:  128.21±13% |     2.01±51% | 10944117.00±35% | 7191367.80±29%
