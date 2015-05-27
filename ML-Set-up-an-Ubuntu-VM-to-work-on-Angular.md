@@ -29,11 +29,14 @@ umake web visual-studio-code
 
 ### Chrome dev channel ###
 Download and install from https://www.google.com/chrome/browser/desktop/index.html?platform=linux&extra=devchannel  
-Add Dartium's env variable : `export CHROME_CANARY_BIN="path/to/chrome-dev/folder"`, e.g `export CHROME_CANARY_BIN="usr/bin/google-chrome"`
 
 ### Dart ###
 SDK + Dartium, see instructions here: https://www.dartlang.org/downloads/linux.html  
-Add Dartium's env variable: `export DARTIUM_BIN="path/to/dartium/folder/chrome"`
+
+### Environment ###
+Edit `~/.profile` to:
+- add Chrome's env variable : `export CHROME_CANARY_BIN="path/to/chrome-dev/folder"`, e.g `export CHROME_CANARY_BIN="usr/bin/google-chrome"`
+- add Dartium's env variable: `export DARTIUM_BIN="path/to/dartium/folder/chrome"`
 
 ### Angular ###
 Clone your fork or the master repo, then:
