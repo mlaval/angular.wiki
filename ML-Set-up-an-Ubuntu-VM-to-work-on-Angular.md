@@ -27,7 +27,8 @@ sudo apt-get update && sudo apt-get install ubuntu-make
 umake web visual-studio-code
 ```
 
-### Chrome dev ###
+### Chrome dev channel ###
+Download and install from https://www.google.com/chrome/browser/desktop/index.html?platform=linux&extra=devchannel  
 
 ### Dart ###
 
