@@ -1,0 +1,33 @@
+### Create the Ubuntu VM ###
+Install Virtual Box + extension pack from https://www.virtualbox.org/wiki/Downloads  
+Download latest Ubuntu VM from http://virtualboxes.org/images/ubuntu/  
+Launch VM, from menu: Devices -> Install ???
+
+### Git ###
+```
+sudo apt-get install git
+``` 
+Then configure global user name and email:
+```
+git config --global user.name "John Doe"
+git config --global user.email johndoe@example.com
+```
+### Node.js v0.12 ###
+```
+sudo apt-get install curl
+curl -sL https://deb.nodesource.com/setup_0.12 | sudo bash -
+sudo apt-get install -y nodejs
+```
+
+### Windows visual studio code ###
+
+### Chrome dev ###
+
+### Dart ###
+
+### Angular ###
+Clone your fork or the master repo, then:
+```
+npm install -g gulp protractor karma-cli
+npm install
+```
