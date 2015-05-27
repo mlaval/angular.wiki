@@ -32,11 +32,18 @@ Download and install from https://www.google.com/chrome/browser/desktop/index.ht
 
 ### Dart ###
 SDK + Dartium, see instructions here: https://www.dartlang.org/downloads/linux.html  
+  
+For Dartium:
+```
+cd /lib/x86_64-linux-gnu/
+sudo ln -sf libudev.so.1 libudev.so.0
+```
 
 ### Environment ###
 Edit `~/.profile` to:
 - add Chrome's env variable : `export CHROME_CANARY_BIN="path/to/chrome-dev/folder"`, e.g `export CHROME_CANARY_BIN="usr/bin/google-chrome"`
-- add Dartium's env variable: `export DARTIUM_BIN="path/to/dartium/folder/chrome"`
+- add Dartium's env variable: `export DARTIUM_BIN="path/to/dartium/folder/chrome"`, e.g. `export DARTIUM_BIN="~/Dev/dartium/chrome"`
+- add dart-sdk's bin to PATH: `export PATH="/path/to/dart/bin:$PATH"`, e.g. `export PATH="/usr/lib/dart/bin:$PATH"`
 
 ### Angular ###
 Clone your fork or the master repo, then:
