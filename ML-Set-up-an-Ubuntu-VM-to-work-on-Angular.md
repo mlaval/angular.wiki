@@ -1,7 +1,8 @@
 ### Create the Ubuntu VM ###
 Install Virtual Box + extension pack from https://www.virtualbox.org/wiki/Downloads  
 Download latest Ubuntu VM from http://virtualboxes.org/images/ubuntu/  
-Launch VM, from menu: Devices -> Install ???
+Launch VM and then from menu: `Devices -> Install ???`  
+Restart the VM
 
 ### Git ###
 ```
