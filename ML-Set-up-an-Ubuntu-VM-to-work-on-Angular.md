@@ -31,6 +31,17 @@ umake web visual-studio-code
 Download and install from https://www.google.com/chrome/browser/desktop/index.html?platform=linux&extra=devchannel  
 
 ### Dart ###
+SDK
+```
+# Enable HTTPS for apt.
+$ sudo apt-get update
+$ sudo apt-get install apt-transport-https
+# Get the Google Linux package signing key.
+$ sudo sh -c 'curl https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add -'
+# Set up the location of the stable repository.
+$ sudo sh -c 'curl https://storage.googleapis.com/download.dartlang.org/linux/debian/dart_stable.list > /etc/apt/sources.list.d/dart_stable.list'
+$ sudo apt-get update
+```
 
 ### Angular ###
 Clone your fork or the master repo, then:
