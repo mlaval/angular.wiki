@@ -31,7 +31,7 @@ umake web visual-studio-code
 Download and install from https://www.google.com/chrome/browser/desktop/index.html?platform=linux&extra=devchannel  
 
 ### Dart ###
-SDK
+SDK, see instructions here: https://www.dartlang.org/downloads/linux.html  
 ```
 # Enable HTTPS for apt.
 $ sudo apt-get update
