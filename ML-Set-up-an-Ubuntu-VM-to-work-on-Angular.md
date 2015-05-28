@@ -41,13 +41,17 @@ sudo ln -sf libudev.so.1 libudev.so.0
 
 ### Environment ###
 Edit `~/.profile` to:
-- add Chrome's env variable : `export CHROME_CANARY_BIN="path/to/chrome-dev/folder"`, e.g `export CHROME_CANARY_BIN="usr/bin/google-chrome"`
+- add Chrome's env variable : `export CHROME_CANARY_BIN="path/to/chrome-dev/folder"`, e.g `export CHROME_CANARY_BIN="/usr/bin/google-chrome"`
 - add Dartium's env variable: `export DARTIUM_BIN="path/to/dartium/folder/chrome"`, e.g. `export DARTIUM_BIN="/home/ubuntu/Dev/dartium/chrome"`
 - add dart-sdk's bin to PATH: `export PATH="/path/to/dart/bin:$PATH"`, e.g. `export PATH="/usr/lib/dart/bin:$PATH"`
+
+### Shared folder ###
+Set up a shared folder in Virtual Box.  
+In Ubuntu, create a folder and then run `sudo mount -t vboxsf <share_name> <created_folder>`
 
 ### Angular ###
 Clone your fork or the master repo, then:
 ```
-npm install -g gulp protractor karma-cli
-npm install
+sudo npm install -g gulp protractor karma-cli
+sudo npm install
 ```
