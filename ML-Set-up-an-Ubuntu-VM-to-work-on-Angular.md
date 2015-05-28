@@ -45,9 +45,11 @@ Edit `~/.profile` to:
 - add Dartium's env variable: `export DARTIUM_BIN="path/to/dartium/folder/chrome"`, e.g. `export DARTIUM_BIN="/home/ubuntu/Dev/dartium/chrome"`
 - add dart-sdk's bin to PATH: `export PATH="/path/to/dart/bin:$PATH"`, e.g. `export PATH="/usr/lib/dart/bin:$PATH"`
 
-### Shared folder ###
-Set up a shared folder in Virtual Box.  
-In Ubuntu, create a folder and then run `sudo mount -t vboxsf <share_name> <created_folder>`
+### Access VM from host ###
+In Virtual Box, configure 2 network cards:  
+1) NAT (default), so that VM can access the network
+2) Host-only, so that the VM can be accessed from host   
+To access files, set up regular file sharing in the VM.
 
 ### Angular ###
 Clone your fork or the master repo, then:
