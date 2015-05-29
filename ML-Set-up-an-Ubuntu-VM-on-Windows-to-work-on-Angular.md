@@ -52,7 +52,7 @@ In Virtual Box, configure 2 network cards:
 To access files, set up regular file sharing in the VM.
 
 Port forwarding for Karma:
-Add: `C:\WINDOWS\system32>netsh interface portproxy add v4tov4 listenport=9876 connectport=9876 connectaddress=<ip.of.vm>`  
+Add: `netsh interface portproxy add v4tov4 listenport=9876 connectport=9876 connectaddress=<ip.of.vm>`  
 Remove: `netsh interface portproxy delete v4tov4 listenport=9876`
 
 ### Angular ###
